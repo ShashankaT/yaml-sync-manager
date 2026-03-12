@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {app_id}
+  namespace: {region}
+  labels:
+    app: {app_id}
+    environment: production
+    region: {region}
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: {app_id}
+  template:
+    metadata:
+      labels:
+        app: {app_id}
+    spec:
+      containers:
+      - name: {app_id}
+        image: myregistry/{app_id}:v1.0
+        ports:
+        - containerPort: 80
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Production"
+        - name: REGION
+          value: "{region}"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {app_id}-service
+  namespace: {region}
+spec:
+  selector:
+    app: {app_id}
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: ClusterIP

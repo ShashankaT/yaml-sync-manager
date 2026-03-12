@@ -1,0 +1,53 @@
+{
+  "applications": [
+    {
+      "id": "seatsolver",
+      "name": "SeatSolver",
+      "display_name": "SeatSolver",
+      "description": ".NET application for seat management",
+      "enabled": true
+    },
+    {
+      "id": "hostrunner",
+      "name": "HostRunner",
+      "display_name": "HostRunner",
+      "description": ".NET application for host management",
+      "enabled": true
+    },
+    {
+      "id": "hostworkflow",
+      "name": "HostWorkFlow",
+      "display_name": "HostWorkFlow",
+      "description": ".NET workflow application",
+      "enabled": true
+    },
+    {
+      "id": "qualification",
+      "name": "Qualification",
+      "display_name": "Qualification",
+      "description": ".NET qualification management",
+      "enabled": true
+    },
+    {
+      "id": "testapp",
+      "name": "TestApp",
+      "display_name": "Test Application",
+      "description": "Test .NET application for demo",
+      "enabled": true
+    },
+    {
+      "id": "demoservice",
+      "name": "DemoService",
+      "display_name": "Demo Service",
+      "description": "Demo application for testing",
+      "enabled": true
+    },
+    {
+      "id": "sre",
+      "name": "SRE",
+      "display_name": "SEATREACCOM",
+      "description": ".NET application: SRE",
+      "enabled": true
+    }
+  ]
+}
